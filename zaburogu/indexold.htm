@@ -22,12 +22,12 @@ font.kitters {color: cyan; text-shadow: 1px 1px 1px black;}
 </style>
 <script type="text/javascript">
 //<!--
-let currentSkin = 'darkitta';
-let cookieSkin = false;
+var currentSkin = 'darkitta';
+var cookieSkin = false;
 function skin(skin) {
-let oldSkin = currentSkin;
+var oldSkin = currentSkin;
 currentSkin = skin;
-let textcol1, backcol1, backimgbody, backimgbodyrepeat, backimgbodysize, backimgbodypos, backcolbody, textcolnav, backcolnav;
+var textcol1, backcol1, backimgbody, backimgbodyrepeat, backimgbodysize, backimgbodypos, backcolbody, textcolnav, backcolnav;
 switch(skin) {
 case 'kitta':
 textcol1 = "black";
@@ -105,8 +105,8 @@ break;
 default:
 currentSkin = oldSkin;
 }
-let skin1 = document.getElementsByClassName("skin1");
-for (let i = 0;i < skin1.length;i++) {
+var skin1 = document.getElementsByClassName("skin1");
+for (var i = 0;i < skin1.length;i++) {
 skin1[i].style.color = textcol1;
 skin1[i].style.backgroundColor = backcol1;
 }
@@ -121,10 +121,10 @@ addCookie("skin",currentSkin);
 }
 }
 function parseCookies() {
-let cook = document.cookie;
+var cook = document.cookie;
 if (cook!="") {
 cook = cook.split("; ");
-for (value of cook) {
+for (var value in cook) {
 value=decodeURIComponent(value);
 key=value.substring(0,value.indexOf("="));
 value=value.substring(value.indexOf("=")+1);
@@ -151,9 +151,9 @@ function deleteCookie(key) {
 document.cookie = encodeURIComponent(key)+"=; max-age=0; path=/;";
 }
 function deleteCookies() {
-let cook = document.cookie;
+var cook = document.cookie;
 cook = cook.split("; ");
-for (key of cook) {
+for (key in cook) {
 key=decodeURIComponent(key);
 key=key.substring(0,key.indexOf("="));
 document.cookie = encodeURIComponent(key)+"=; max-age=0; path=/;";

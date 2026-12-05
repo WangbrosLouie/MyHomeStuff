@@ -86,8 +86,18 @@ aside.body { display: block;
 }
 
 #pfp { display: inline;
+	vertical-align: middle;
 	width: 6em;
 	height: 6em;
 	border-radius: 100%;
+	
+}
+
+div.category { width: 100%;
+	overflow-x: auto;
+	
+}
+
+table.category tbody tr td img { display: inline-block;
 	
 }
