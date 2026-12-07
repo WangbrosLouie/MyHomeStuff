@@ -124,7 +124,9 @@ function parseCookies() {
 var cook = document.cookie;
 if (cook!="") {
 cook = cook.split("; ");
-for (var value in cook) {
+//for (var value in cook) { dis don work with ie waaaa
+for (var i=0; i < cook.length; i++) {
+value = cook[i];
 value=decodeURIComponent(value);
 key=value.substring(0,value.indexOf("="));
 value=value.substring(value.indexOf("=")+1);
