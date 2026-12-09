@@ -73,6 +73,145 @@
 		let cookieSkin = false;
 
 		function skin(skin) {
+			var styles = {
+				'template': {
+					'skin1': {'color': "",
+						'background': ""},
+					'body': {
+						'backgroundImage' : "",
+						'backgroundRepeat' : "",
+						'backgroundSize' : "",
+						'backgroundPosition' : "",
+						'backgroundColor' : ""},
+					'nav': {'backgroundColor' : ""}
+				},
+				'kitta': {
+					'skin1': {'color': "black",
+						'background': "rgba(63,223,239,0.9)"},
+					'body': {
+						'backgroundImage' : "url('pics/equals3.png')",
+						'backgroundRepeat' : "round",
+						'backgroundSize' : "contain",
+						'backgroundPosition' : "top left",
+						'backgroundColor' : ""},
+					'nav': {'backgroundColor' : "#7FDFFF"}
+				},
+				'darkitta': {
+					'skin1': {'color': "red",
+						'background': "rgba(0,0,0,0.9)"},
+					'body': {
+						'backgroundImage' : "url('pics/equals-3.png')",
+						'backgroundRepeat' : "round",
+						'backgroundSize' : "contain",
+						'backgroundPosition' : "top left",
+						'backgroundColor' : ""},
+					'nav': {'backgroundColor' : "#3F777F"}
+				},
+				'kittasroom': {
+					'skin1': {'color': "orange",
+						'background': "rgba(119,43,23,0.65)"},
+					'body': {
+						'backgroundImage' : "url('pics/kittasroom.png')",
+						'backgroundRepeat' : "no-repeat",
+						'backgroundSize' : "100% 100%",
+						'backgroundPosition' : "top left",
+						'backgroundColor' : ""},
+					'nav': {'backgroundColor' : "orange"}
+				},
+				'testbot my beloved': {
+					'skin1': {'color': "black",
+						'background': "rgba(63,239,63,0.85)"},
+					'body': {
+						'backgroundImage' : "url('pics/testbot my beloved.png')",
+						'backgroundRepeat' : "round",
+						'backgroundSize' : "contain",
+						'backgroundPosition' : "top left",
+						'backgroundColor' : ""},
+					'nav': {'backgroundColor' : "purple"}
+				},
+				'these just keep gettin longer huh': {
+					'skin1': {'color': "black",
+						'background': "#C0C0C0"},
+					'body': {
+						'backgroundImage' : "url()",
+						'backgroundRepeat' : "",
+						'backgroundSize' : "",
+						'backgroundPosition' : "",
+						'backgroundColor' : "#00807F"},
+					'nav': {'backgroundColor' : "#000080"}
+				},
+				'i wonder why im such an ailurophile': {
+					'skin1': {'color': "white",
+						'background': "rgba(167, 115, 37, 0.8)"},
+					'body': {
+						'backgroundImage' : "url('pics/doodlecatlineless.png')",
+						'backgroundRepeat' : "no-repeat",
+						'backgroundSize' : "contain",
+						'backgroundPosition' : "center center",
+						'backgroundColor' : "white"},
+					'nav': {'backgroundColor' : "#A77325"}
+				},
+				'your reaction when seeing all this yap': {
+					'skin1': {'color': "black",
+						'background': "rgba(208, 208, 208, 0.8)"},
+					'body': {
+						'backgroundImage' : "url('pics/kitta_symiau.png')",
+						'backgroundRepeat' : "repeat",
+						'backgroundSize' : "auto",
+						'backgroundPosition' : "center center",
+						'backgroundColor' : "white"},
+					'nav': {'backgroundColor' : "#3FDFEF"}
+				},
+				'kinda sorta my desktop and window style': {
+					'skin1': {'color': "black",
+						'background': "rgba(255, 255, 255, 0.8)"},
+					'body': {
+						'backgroundImage' : "url('pics/RobloxScreenShot20201123_094426300.png')",
+						'backgroundRepeat' : "round",
+						'backgroundSize' : "auto",
+						'backgroundPosition' : "top left",
+						'backgroundColor' : "white"},
+					'nav': {'backgroundColor' : "#E8E4E8"}
+				}
+			}
+			var oldSkin = currentSkin;
+			currentSkin = skin;
+			if (styles[skin]) {
+				for (var tag in styles[skin]) {
+					switch (tag){
+						case 'skin1':
+							var skin1 = document.getElementsByClassName("skin1");
+							for (var styleName in styles[skin][tag]) {
+								for (var i = 0; i < skin1.length; i++) {
+									skin1[i].style[styleName] = styles[skin][tag][styleName];
+								}
+							}
+							break;
+						case 'body':
+							var body = document.getElementById("body");
+							for (var styleName in styles[skin][tag]) {
+								body.style[styleName] = styles[skin][tag][styleName];
+							}
+							break;
+						case 'nav':
+							var body = document.getElementById("navbar");
+							for (var styleName in styles[skin][tag]) {
+								navbar.style[styleName] = styles[skin][tag][styleName];
+							}
+							break;
+						default:
+							break;
+					}
+				}
+				if (cookieSkin) {
+					addCookie("skin",currentSkin);
+				}
+			} else {
+				skin(oldSkin);
+			}
+		}
+
+		function oldskin(skin) {
 			let oldSkin = currentSkin;
 			currentSkin = skin;
 			let textcol1, backcol1, backimgbody, backimgbodyrepeat, backimgbodysize, backimgbodypos, backcolbody, textcolnav, backcolnav;
@@ -183,11 +322,13 @@
 					switch (key) {
 						case "skin":
 							oldValue = value;
-							skin(value);
+							oldskin(value);
 							if (!currentSkin == oldValue) addCookie(key, currentSkin);
 							cookieSkin = true;
 							break;
 						case "html5":
+							break;
+						case "homeskin":
 							break;
 						default:
 							console.log("some cookie business gone wrong, " + key + " and " + value + " dont bonk out right");
@@ -216,9 +357,9 @@
 	</script>
 </head>
 
-<body onload="parseCookies();">
+<body id="body" onload="parseCookies();">
 	<a href="index.html" class="title"><br>ザ・ブログ、と思う(The Blog, i think)</a>
-	<nav>
+	<nav id="navbar">
 		<a href="../index5.html">Home</a> |
 		<a href="indexold.htm">old Blog</a> |
 		<a href="newindex.html">new new Blog</a> |

@@ -105,22 +105,24 @@ break;
 default:
 currentSkin = oldSkin;
 }
-var skin1 = document.getElementsByClassName("skin1");
+var skin1 = getElementsByClassName("skin1");
 for (var i = 0;i < skin1.length;i++) {
 skin1[i].style.color = textcol1;
 skin1[i].style.backgroundColor = backcol1;
 }
-document.getElementsByTagName("body")[0].style.backgroundImage = backimgbody;
-document.getElementsByTagName("body")[0].style.backgroundRepeat = backimgbodyrepeat;
-document.getElementsByTagName("body")[0].style.backgroundSize = backimgbodysize;
-document.getElementsByTagName("body")[0].style.backgroundPosition = backimgbodypos;
-document.getElementsByTagName("body")[0].style.backgroundColor = backcolbody;
+var body = document.getElementById("body");
+body.style.backgroundImage = backimgbody;
+body.style.backgroundRepeat = backimgbodyrepeat;
+body.style.backgroundSize = backimgbodysize;
+body.style.backgroundPosition = backimgbodypos;
+body.style.backgroundColor = backcolbody;
 document.getElementsByTagName("nav")[0].style.backgroundColor = backcolnav;
 if (cookieSkin) {
 addCookie("skin",currentSkin);
 }
 }
 function parseCookies() {
+const start = performance.now();
 var cook = document.cookie;
 if (cook!="") {
 cook = cook.split("; ");
@@ -145,6 +147,7 @@ console.log("some cookie business gone wrong, "+key+" and "+value+" dont bonk ou
 }
 }
 }
+console.log(performance.now() - start);
 }
 function addCookie(key, value) {
 document.cookie = encodeURIComponent(key)+"="+encodeURIComponent(value)+"; max-age=4204206969; path=/";
@@ -161,13 +164,27 @@ key=key.substring(0,key.indexOf("="));
 document.cookie = encodeURIComponent(key)+"=; max-age=0; path=/;";
 }
 }
+function getElementsByClassName(name) {
+var list = document.getElementsByTagName('*');
+var out = [];
+for (var i = 0; i< list.length; i++) {
+var classList = list[i].className.split(' ');
+for (var j = 0; j< classList.length; j++) {
+if (classList[j] === name) {
+j = classList.length;
+out.push(list[i]);
+}
+}
+}
+return out;
+}
 //-->
 </script>
 </head>
-<body onLoad="parseCookies();">
+<body id="body" onLoad="parseCookies();">
 <a href="indexold.htm" class="title"><br>ザ・ブログ、と思う(The Blog, i think)</a>
 <center>
-<nav>
+<nav id="navbar">
 <a href="../index.htm">Home</a> |
 <a href="index.html">new Blog</a> |
 <a href="newindex.html">new new Blog</a> |
