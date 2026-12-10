@@ -8,9 +8,9 @@
 <!--
 */
 p {font-size:1em;}
-div {margin:2em 5%;padding:1em 2em;background-color:rgba(0,0,0,0.9);border:1px grey solid;border-radius:1em;color:red;}
+div {margin:2em 5%;padding:1em 2em;background-color:rgba(0,0,0,0.9);border-width:1px;border-style:solid;border-color:gray;border-radius:1em;color:red;}
 img {width:480px;display:flex;font-weight:bold;}
-nav {display:block;background-color:#3F777F;border-top:2px grey solid;border-bottom:2px grey solid;text-align:center;font-size:1.5em;padding:5px;}
+nav {display:block;background-color:#3F777F;border-top-width:2px;border-top-style:solid;border-top-color:gray;border-bottom-width:2px;border-bottom-style:solid;border-bottom-color:gray;text-align:center;font-size:1.5em;padding:5px;}
 top {text-align:center;background-image:url("backing.png");height:4em;width:100%;display:block;}
 a.title {text-align:center;background-image:url("backing.png");height:4em;width:100%;display:block;font-weight:bold;font-size:2em;}
 body {background: top left repeat url("pics/equals-3.png");background: url("pics/equals-3.png") left top round fixed;background-size: contain;}
@@ -31,7 +31,8 @@ var textcol1, backcol1, backimgbody, backimgbodyrepeat, backimgbodysize, backimg
 switch(skin) {
 case 'kitta':
 textcol1 = "black";
-backcol1 = "rgba(63,223,239,0.9)";
+backcol1 = "#3F3FDFEF";
+//backcol1 = "rgba(63,223,239,0.9)";
 backimgbody = "url('pics/equals3.png')";
 backimgbodyrepeat = "round";
 backimgbodysize = "contain";
@@ -122,7 +123,6 @@ addCookie("skin",currentSkin);
 }
 }
 function parseCookies() {
-const start = performance.now();
 var cook = document.cookie;
 if (cook!="") {
 cook = cook.split("; ");
@@ -147,7 +147,6 @@ console.log("some cookie business gone wrong, "+key+" and "+value+" dont bonk ou
 }
 }
 }
-console.log(performance.now() - start);
 }
 function addCookie(key, value) {
 document.cookie = encodeURIComponent(key)+"="+encodeURIComponent(value)+"; max-age=4204206969; path=/";
